@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-hal-surface text-slate-800 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition
+      focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-hal-primary disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-hal-primary text-white hover:bg-hal-primaryDark;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-slate-700 border border-hal-border hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply btn bg-status-red text-white hover:bg-red-700;
+  }
+  .btn-success {
+    @apply btn bg-status-green text-white hover:bg-green-700;
+  }
+  .btn-warn {
+    @apply btn bg-status-amber text-white hover:bg-amber-700;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100;
+  }
+  .card {
+    @apply bg-white border border-hal-border rounded-lg shadow-sm;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .label {
+    @apply text-xs font-medium uppercase tracking-wide text-slate-500;
+  }
+  .input {
+    @apply w-full rounded-md border border-hal-border bg-white px-3 py-2 text-sm text-slate-800
+      placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-hal-primary focus:border-transparent;
+  }
+  .truncate-cell {
+    @apply truncate max-w-[220px];
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body {
+    background: #fff !important;
+  }
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+    break-inside: avoid;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
+.print-only {
+  display: none;
+}
