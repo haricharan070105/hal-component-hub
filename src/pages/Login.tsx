@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../store/auth';
 import { Logo } from '../components/Logo';
 import { logActivity } from '../lib/activity';
+import sidePanelBg from '../images/hal-side-panel.png';
 
 export function LoginPage() {
   const user = useAuth((s) => s.user);
@@ -38,9 +39,22 @@ export function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-stretch bg-hal-navy text-white">
-      <aside className="hidden lg:flex flex-col justify-between w-[42%] px-14 py-14 bg-gradient-to-br from-hal-navy via-hal-navyAlt to-slate-900 border-r border-white/10">
-        <Logo variant="light" size="lg" />
-        <div className="space-y-6">
+      <aside className="relative hidden lg:flex flex-col justify-between w-[42%] px-14 py-14 bg-gradient-to-br from-hal-navy via-hal-navyAlt to-slate-900 border-r border-white/10 overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage: `url(${sidePanelBg})`,
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'center 55%',
+            backgroundSize: '70% auto',
+            opacity: 0.07,
+          }}
+        />
+        <div className="relative">
+          <Logo variant="light" size="lg" />
+        </div>
+        <div className="relative space-y-6">
           <h1 className="text-3xl font-semibold leading-snug">
             HAL Component File
             <br />&amp; Approval Hub
@@ -63,7 +77,7 @@ export function LoginPage() {
             </li>
           </ul>
         </div>
-        <div className="text-xs text-slate-500">
+        <div className="relative text-xs text-slate-500">
           Prototype build · For demonstration only
         </div>
       </aside>

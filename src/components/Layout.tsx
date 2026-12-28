@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../store/auth';
 import { Logo } from './Logo';
+import sidePanelBg from '../images/hal-side-panel.png';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Components', icon: ComponentIcon },
@@ -22,13 +23,24 @@ export function Layout() {
       {/* Sidebar */}
       <aside
         className={`no-print fixed inset-y-0 left-0 z-40 w-64 bg-hal-navy text-slate-100 flex flex-col
-          transition-transform duration-200 lg:translate-x-0
+          overflow-hidden transition-transform duration-200 lg:translate-x-0
           ${open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
-        <div className="px-5 py-5 border-b border-white/10">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage: `url(${sidePanelBg})`,
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'center 60%',
+            backgroundSize: '85% auto',
+            opacity: 0.08,
+          }}
+        />
+        <div className="relative px-5 py-5 border-b border-white/10">
           <Logo variant="light" />
         </div>
-        <nav className="flex-1 px-2 py-4 space-y-1">
+        <nav className="relative flex-1 px-2 py-4 space-y-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
@@ -52,7 +64,7 @@ export function Layout() {
             );
           })}
         </nav>
-        <div className="p-4 border-t border-white/10 text-xs text-slate-400">
+        <div className="relative p-4 border-t border-white/10 text-xs text-slate-400 bg-hal-navy/60 backdrop-blur-sm">
           <div className="font-medium text-slate-200">{user.name}</div>
           <div>
             {user.department} · {user.role}
